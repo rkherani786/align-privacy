@@ -14,6 +14,18 @@ p,li{color:light-dark(#2b313a,#c9d0da)}a{color:light-dark(#0b57d0,#7fb0ff)}
 </style>
 </head>
 <body><main>
+<p id="back" hidden><a href="index.html" style="display:inline-block;padding:10px 0;font-weight:600;text-decoration:none">&larr; Back to Align</a></p>
+<script>
+// Show the back link only when this page was opened from inside the app,
+// not when someone visits the hosted policy page directly.
+if (history.length > 1 || /index\.html|\/$/.test(document.referrer)) {
+  var b = document.getElementById('back');
+  b.hidden = false;
+  b.querySelector('a').addEventListener('click', function (e) {
+    if (history.length > 1) { e.preventDefault(); history.back(); }
+  });
+}
+</script>
 <h1>Align privacy policy</h1>
 <p class="d">Applies to Align Beta 0.1 for Android. Last updated December 15, 2026.</p>
 
